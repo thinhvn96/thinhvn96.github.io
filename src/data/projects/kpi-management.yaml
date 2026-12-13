@@ -1,0 +1,17 @@
+draft: false
+caseStudy: false
+company: viettel-business-solution
+title: { en: KPI Management System, vi: Hệ thống quản lý KPI }
+client: { en: "Enterprise, Vietnam", vi: "Doanh nghiệp, Việt Nam" }
+start: "2020-09" # started at Viettel Network, finished at Viettel Business Solution
+end: "2021-07"
+teamSize: 12
+summary:
+  en: KPI forms, evaluation and comparison for projects and employees. Project started at Viettel Network.
+  vi: Tạo biểu mẫu, đánh giá và so sánh KPI của dự án và nhân viên. Dự án bắt đầu từ khi ở Viettel Network.
+highlights:
+  - en: Gathered client requirements and took part in system and database design.
+    vi: Thu thập yêu cầu khách hàng, tham gia thiết kế hệ thống và cơ sở dữ liệu.
+  - en: Implemented and deployed APIs, and the project was delivered on schedule.
+    vi: Phát triển và triển khai API, dự án hoàn thành đúng tiến độ.
+stack: [Java, Spring Boot, Hibernate, PostgreSQL, Jenkins, Grafana]

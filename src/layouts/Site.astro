@@ -1,0 +1,67 @@
+---
+import '../styles/fonts.css';
+import '@fontsource/barlow-condensed/latin-600.css';
+import '@fontsource/barlow-condensed/vietnamese-600.css';
+import '../styles/site.css';
+import type { Lang } from '../lib/cv';
+import { cvFile, href, site } from '../lib/site';
+
+interface Props { lang: Lang; title: string; description: string; path: string; name: string }
+const { lang, title, description, path, name } = Astro.props;
+const t = site[lang];
+const other: Lang = lang === 'en' ? 'vi' : 'en';
+const url = (l: Lang) => new URL(href(l, path), Astro.site).href;
+---
+<!doctype html>
+<html lang={lang} data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={url(lang)} />
+    <link rel="alternate" hreflang="en" href={url('en')} />
+    <link rel="alternate" hreflang="vi" href={url('vi')} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={url(lang)} />
+    <meta property="og:image" content={new URL('/og.png', Astro.site).href} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script is:inline>
+      // Before first paint, so the page never flashes the wrong theme.
+      (() => {
+        let saved;
+        try { saved = localStorage.getItem('theme'); } catch {}
+        document.documentElement.dataset.theme = saved === 'light' || saved === 'dark' ? saved : matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      })();
+    </script>
+  </head>
+  <body>
+    <a class="skip" href="#main">{t.skip}</a>
+    <slot name="backdrop" />
+    <header class="top">
+      <a class="name" href={href(lang, '/')}>{name}</a>
+      <nav>
+        <a href={`${href(lang, '/')}#work`}>{t.work}</a>
+        <a href={`${href(lang, '/')}#experience`}>{t.experience}</a>
+        <a href={`${href(lang, '/')}#skills`}>{t.skills}</a>
+        <a href={`${href(lang, '/')}#contact`}>{t.contact}</a>
+      </nav>
+      <a class="lang" href={href(other, path)} hreflang={other} lang={other} aria-label={t.other}>{other.toUpperCase()}</a>
+      <button type="button" id="theme" aria-label={t.theme} title={t.theme}>
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2" /><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor" /></svg>
+      </button>
+      <a class="button" href={cvFile(lang)} download={import.meta.env.DEV ? undefined : true}>{t.cv}</a>
+    </header>
+    <main id="main"><slot /></main>
+    <script>
+      document.getElementById('theme')!.addEventListener('click', () => {
+        const root = document.documentElement;
+        root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+        try { localStorage.setItem('theme', root.dataset.theme); } catch {}
+      });
+    </script>
+  </body>
+</html>

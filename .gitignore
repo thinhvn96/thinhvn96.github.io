@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.astro/
+.DS_Store
+.env*
+
+# Original CV, phone number and the CVs built with it. Never publish.
+private/

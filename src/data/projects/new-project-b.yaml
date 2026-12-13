@@ -1,0 +1,20 @@
+# DỰ ÁN MẪU: nội dung không có thật, chỉ để minh hoạ format.
+# Chỉ hiện khi chạy "npm run dev". Bản deploy và CV xuất ra tự loại file này.
+# Khi đã điền nội dung thật: xoá hết chữ [MẪU] rồi đổi thành draft: false.
+draft: true
+caseStudy: false            # true = có trang case study riêng
+company: cmc-global         # mã công ty trong src/data/companies.yaml
+title: { en: "[MẪU] New project B", vi: "[MẪU] Dự án mới B" }
+client: { en: "[MẪU] Industry, Country", vi: "[MẪU] Lĩnh vực, Quốc gia" }
+start: "2026-06"
+end: null                   # null = đang làm
+teamSize: 8
+summary:
+  en: "[MẪU] One sentence: what the system does and who uses it."
+  vi: "[MẪU] Một câu: hệ thống làm gì và ai dùng."
+highlights:
+  - en: "[MẪU] Problem you solved, how you solved it, and the measured result."
+    vi: "[MẪU] Vấn đề bạn giải quyết, cách làm và kết quả đo được."
+  - en: "[MẪU] The part you designed or owned yourself."
+    vi: "[MẪU] Phần do chính bạn thiết kế hoặc phụ trách."
+stack: [Java, Spring Boot]

@@ -1,0 +1,94 @@
+---
+import SystemDiagram from './SystemDiagram.astro';
+import Site from '../layouts/Site.astro';
+import { scenarios } from '../data/scenarios';
+import { systems } from '../data/systems';
+import { loadCv, period, type Lang } from '../lib/cv';
+import { href, site } from '../lib/site';
+
+interface Props { lang: Lang; id: string }
+const { lang, id } = Astro.props;
+const t = site[lang];
+const { profile, jobs } = await loadCv();
+const cases = jobs.flatMap((j) => j.projects).filter((p) => p.caseStudy);
+const index = cases.findIndex((p) => p.id === id);
+const p = cases[index];
+const next = cases[(index + 1) % cases.length];
+const job = jobs.find((j) => j.projects.some((x) => x.id === id))!;
+const plays = scenarios[id] ?? [];
+
+// Catch typos in the data files at build time.
+const known = new Set(systems[id]?.nodes.map((n) => n.id));
+const wires = new Set(systems[id]?.edges.flatMap(([a, b]) => [`${a} ${b}`, `${b} ${a}`]));
+const steps = plays.flatMap((s) => s.steps);
+for (const n of [...p.highlights.flatMap((h) => h.nodes ?? []), ...steps.flatMap((s) => s.at ?? [])])
+  if (!known.has(n)) throw new Error(`${id}: unknown diagram node "${n}"`);
+for (const m of steps.flatMap((s) => s.moves ?? []))
+  if (!wires.has(m.join(' '))) throw new Error(`${id}: no wire between ${m.join(' and ')}`);
+---
+<Site lang={lang} path={`/work/${id}/`} name={profile.name} title={`${p.title[lang]} - ${profile.name}`} description={p.summary[lang]}>
+  <article class="study">
+    <header>
+      <div>
+        <p><a href={`${href(lang, '/')}#work`}>{t.home}</a></p>
+        <h1>{p.title[lang]}</h1>
+        <p class="lead">{p.summary[lang]}</p>
+      </div>
+      <dl class="facts">
+        <div><dt>{t.role}</dt><dd>{job.role[lang]}, {job.name}</dd></div>
+        <div><dt>{t.client}</dt><dd>{p.client[lang]}</dd></div>
+        <div><dt>{t.time}</dt><dd>{period(p.start, p.end, lang)}</dd></div>
+        <div><dt>{t.teamLabel}</dt><dd>{t.people(p.teamSize)}</dd></div>
+      </dl>
+    </header>
+
+    {systems[id] && (
+      <section class="sim">
+        {plays.length > 0 && <h2>{t.simulate}</h2>}
+        <div class="grid">
+          <figure>
+            <SystemDiagram ids={[id]} lang={lang} title={t.diagram(p.title[lang])} />
+            <figcaption>{t.note}</figcaption>
+          </figure>
+          {plays.length > 0 && (
+            <div>
+              {plays.map((s) => (
+                <div class="scenario">
+                  <h3>{s.title[lang]}</h3>
+                  <ol>{s.steps.map((step) => <li class={step.tone} data-moves={step.moves?.map((m) => m.join(' ')).join(',')} data-at={step.at?.join(' ')}>{step.text[lang]}</li>)}</ol>
+                </div>
+              ))}
+              <button type="button" class="play" data-play={t.play} data-pause={t.pause} data-replay={t.replay}>{t.play}</button>
+            </div>
+          )}
+        </div>
+      </section>
+    )}
+
+    <section class="built">
+      <h2>{t.built}</h2>
+      <ul>
+        {p.highlights.map((h) => (
+          <li>
+            {h.nodes && <SystemDiagram ids={[id]} lang={lang} title="" labels={false} on={h.nodes} />}
+            <h3>{!h.confirmed && <mark>Chờ xác nhận</mark>}{h[lang]}</h3>
+            {h.why && <p>{h.why[lang]}</p>}
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section class="tech">
+      <h2>{t.stack}</h2>
+      <ul>{p.stack.map((s) => <li>{s}</li>)}</ul>
+    </section>
+
+    {next.id !== id && (
+      <a class="next" href={href(lang, `/work/${next.id}/`)}>
+        <div><span>{t.next}</span><strong>{next.title[lang]}</strong></div>
+        {systems[next.id] && <SystemDiagram ids={[next.id]} lang={lang} title="" labels={false} />}
+      </a>
+    )}
+  </article>
+  <script>import '../scene/simulate';</script>
+</Site>

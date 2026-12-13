@@ -1,0 +1,17 @@
+cmc-global:
+  name: CMC Global
+  role: { en: Senior Java Developer, vi: Senior Java Developer }
+  start: "2021-08"
+  end: null
+
+viettel-business-solution:
+  name: Viettel Business Solution (VTS)
+  role: { en: Java Developer, vi: Java Developer }
+  start: "2021-01"
+  end: "2021-07"
+
+viettel-network:
+  name: Viettel Network
+  role: { en: Java Developer, vi: Java Developer }
+  start: "2018-12"
+  end: "2020-12"

@@ -1,0 +1,59 @@
+main:
+  name: Vu Ngoc Thinh
+  headline:
+    en: Senior Java Backend Developer
+    vi: Senior Java Backend Developer
+  location:
+    en: Hanoi, Vietnam
+    vi: Hà Nội, Việt Nam
+  # The phone number is NOT here: this file is public. See private/contact.yaml.
+  email: vungocthinhbk@gmail.com
+  linkedin: https://www.linkedin.com/in/vungocthinh96/
+  github: https://github.com/thinhvn96
+  website: https://thinhvn96.github.io
+
+  intro:
+    en: I build the systems behind payments, loans and collateral. 8 years in Java, most recently for clients in Singapore and Malaysia.
+    vi: Tôi xây dựng các hệ thống phía sau thanh toán, khoản vay và tài sản đảm bảo. 8 năm làm Java, những năm gần đây cho khách hàng tại Singapore và Malaysia.
+
+  summary:
+    en: >-
+      Java backend developer with 8 years of experience, most recently on payment, lending and
+      collateral systems for clients in Singapore and Malaysia. Works across the full delivery cycle:
+      requirements with business analysts and partners, API and database design, implementation,
+      release and production support. Also builds the React screens that sit on top of those APIs.
+    vi: >-
+      Java backend developer với 8 năm kinh nghiệm, những năm gần đây tập trung vào hệ thống thanh toán,
+      cho vay và tài sản đảm bảo cho khách hàng tại Singapore và Malaysia. Tham gia trọn vòng phát triển:
+      làm rõ yêu cầu với BA và đối tác, thiết kế API và cơ sở dữ liệu, lập trình, triển khai và hỗ trợ
+      production. Đồng thời xây dựng giao diện React sử dụng các API đó.
+
+  skills:
+    - group: { en: Languages, vi: Ngôn ngữ }
+      items: [Java, SQL, JavaScript]
+    - group: { en: Backend, vi: Backend }
+      items: [Spring Boot, Hibernate, MyBatis, REST APIs]
+    - group: { en: Data, vi: Dữ liệu }
+      items: [PostgreSQL, MySQL, MongoDB, Redis, Elasticsearch]
+    - group: { en: Messaging, vi: Messaging }
+      items: [RabbitMQ, Kafka]
+    - group: { en: Cloud & delivery, vi: Cloud & triển khai }
+      items: [Docker, Kubernetes, AWS, Jenkins, CI/CD, Git]
+    - group: { en: Observability, vi: Giám sát }
+      items: [Grafana, Kibana, Filebeat]
+    - group: { en: Frontend, vi: Frontend }
+      items: [React, Redux]
+
+  education:
+    - school:
+        en: Hanoi University of Science and Technology
+        vi: Đại học Bách khoa Hà Nội
+      major: { en: Information Technology, vi: Công nghệ thông tin }
+      start: "2014-09"
+      end: "2019-09"
+
+  languages:
+    - name: { en: Vietnamese, vi: Tiếng Việt }
+      level: { en: Native, vi: Bản ngữ }
+    - name: { en: English, vi: Tiếng Anh }
+      level: { en: Intermediate, vi: Trung cấp }

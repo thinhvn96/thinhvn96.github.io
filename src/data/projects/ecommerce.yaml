@@ -1,0 +1,17 @@
+draft: false
+caseStudy: false
+company: cmc-global
+title: { en: E-commerce Backend, vi: Backend thương mại điện tử }
+client: { en: "E-commerce, Singapore", vi: "Thương mại điện tử, Singapore" }
+start: "2022-10"
+end: "2023-12"
+teamSize: 20
+summary:
+  en: Backend for an e-commerce app covering customer top-ups and user and product administration.
+  vi: Backend cho ứng dụng thương mại điện tử, gồm nạp tiền cho khách hàng và quản trị người dùng, sản phẩm.
+highlights:
+  - en: Analysed customer requirements, then designed and implemented the APIs for them.
+    vi: Phân tích yêu cầu khách hàng, thiết kế và phát triển API tương ứng.
+  - en: Fixed defects and supported module releases to the test environment.
+    vi: Sửa lỗi và hỗ trợ triển khai các module lên môi trường test.
+stack: [Java, Spring Boot, Hibernate, PostgreSQL, RabbitMQ, Elasticsearch, Grafana]

@@ -1,0 +1,10 @@
+---
+import CasePage from '../../components/CasePage.astro';
+import { loadCv } from '../../lib/cv';
+
+export async function getStaticPaths() {
+  const { jobs } = await loadCv();
+  return jobs.flatMap((j) => j.projects).filter((p) => p.caseStudy).map((p) => ({ params: { id: p.id } }));
+}
+---
+<CasePage lang="en" id={Astro.params.id} />

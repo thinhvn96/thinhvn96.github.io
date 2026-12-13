@@ -1,0 +1,13 @@
+---
+import Site from '../layouts/Site.astro';
+import { loadCv } from '../lib/cv';
+import { site } from '../lib/site';
+const { profile } = await loadCv();
+---
+<Site lang="en" path="/" name={profile.name} title={site.en.missing} description={site.en.missing}>
+  <section class="stage"><div class="text">
+    <h1>404</h1>
+    <p class="lead">{site.en.missing}.<br /><span lang="vi">{site.vi.missing}.</span></p>
+    <p class="actions"><a class="button" href="/">{site.en.back}</a><a href="/vi/" lang="vi">{site.vi.back}</a></p>
+  </div></section>
+</Site>

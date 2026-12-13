@@ -1,0 +1,91 @@
+---
+import '../styles/fonts.css';
+import '../styles/cv.css';
+import { loadCv, period, ui, type Lang } from '../lib/cv';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = ui[lang];
+const { profile, jobs } = await loadCv();
+const file = `/downloads/Vu-Ngoc-Thinh-CV-${lang}`;
+const bare = (url: string) => url.replace(/^https?:\/\/(www\.)?|\/$/g, '');
+---
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{`${profile.name} - ${profile.headline[lang]} - CV`}</title>
+    <meta name="author" content={profile.name} />
+    <meta name="description" content={profile.summary[lang]} />
+  </head>
+  <body>
+    <nav class="bar" data-screen-only>
+      <a class="primary" href={`${file}.pdf`} download>{t.pdf}</a>
+      <a href={`${file}.html`} download>{t.html}</a>
+      <a href={lang === 'en' ? '/vi/cv/' : '/cv/'} hreflang={lang === 'en' ? 'vi' : 'en'}>{t.other}</a>
+    </nav>
+    <main class="cv">
+      <header>
+        <h1>{profile.name}</h1>
+        <p class="headline">{profile.headline[lang]}</p>
+        <ul class="contact">
+          <li>{profile.location[lang]}</li>
+          <li><a href={`mailto:${profile.email}`}>{profile.email}</a></li>
+          <li><a href={profile.linkedin}>{bare(profile.linkedin)}</a></li>
+          <li><a href={profile.github}>{bare(profile.github)}</a></li>
+        </ul>
+      </header>
+
+      <section>
+        <h2>{t.summary}</h2>
+        <p>{profile.summary[lang]}</p>
+      </section>
+
+      <section>
+        <h2>{t.skills}</h2>
+        <dl class="skills">
+          {profile.skills.map((s) => (<><dt>{s.group[lang]}</dt><dd>{s.items.join(', ')}</dd></>))}
+        </dl>
+      </section>
+
+      <section>
+        <h2>{t.experience}</h2>
+        {jobs.map((job) => (
+          <article class="job">
+            <div class="row">
+              <h3>{job.role[lang]}, {job.name}</h3>
+              <span class="date">{period(job.start, job.end, lang)}</span>
+            </div>
+            {job.projects.map((p) => (
+              <div class="project">
+                <div class="row">
+                  <h4>{p.title[lang]} <span class="client">({p.client[lang]})</span></h4>
+                  <span class="date">{period(p.start, p.end, lang)}</span>
+                </div>
+                <p class="desc">{p.summary[lang]} {t.team(p.teamSize)}</p>
+                <ul>{p.highlights.filter((h) => h.cv && h.confirmed).map((h) => <li>{h[lang]}</li>)}</ul>
+                <p class="tech">{t.tech}: {p.stack.join(', ')}</p>
+              </div>
+            ))}
+          </article>
+        ))}
+      </section>
+
+      <section>
+        <h2>{t.education}</h2>
+        {profile.education.map((e) => (
+          <div class="row">
+            <p><strong>{e.school[lang]}</strong>, {e.major[lang]}</p>
+            <span class="date">{period(e.start, e.end, lang)}</span>
+          </div>
+        ))}
+      </section>
+
+      <section>
+        <h2>{t.languages}</h2>
+        <p>{profile.languages.map((l) => `${l.name[lang]} (${l.level[lang]})`).join(', ')}</p>
+      </section>
+    </main>
+  </body>
+</html>

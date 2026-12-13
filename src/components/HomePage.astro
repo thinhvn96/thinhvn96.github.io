@@ -1,0 +1,91 @@
+---
+import SystemDiagram from './SystemDiagram.astro';
+import Site from '../layouts/Site.astro';
+import { systems } from '../data/systems';
+import { loadCv, period, type Lang } from '../lib/cv';
+import { href, site } from '../lib/site';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = site[lang];
+const { profile, jobs } = await loadCv();
+const cases = jobs.flatMap((j) => j.projects).filter((p) => p.caseStudy);
+---
+<Site lang={lang} path="/" name={profile.name} title={`${profile.name} - ${profile.headline[lang]}`} description={profile.intro[lang]}>
+  <div id="scene" slot="backdrop" aria-hidden="true"></div>
+
+  <section class="stage hero" data-stop="overview">
+    <div class="text">
+      <h1>{profile.name}</h1>
+      <p class="role">{profile.headline[lang]}</p>
+      <p class="lead">{profile.intro[lang]}</p>
+      <p class="actions">
+        <a class="button" href="#work">{t.see}</a>
+        <a href={`mailto:${profile.email}`}>{t.email}</a>
+      </p>
+    </div>
+    <figure><SystemDiagram ids={Object.keys(systems)} lang={lang} title={t.overview} labels={false} /></figure>
+  </section>
+
+  <div id="work">
+    {cases.map((p) => (
+      <section class="stage case" data-stop={p.id}>
+        <div class="text">
+          <h2>{p.title[lang]}</h2>
+          <p class="meta">{p.client[lang]}<br />{period(p.start, p.end, lang)}</p>
+          <p class="lead">{p.summary[lang]}</p>
+          <ul>{p.highlights.filter((h) => h.confirmed).slice(0, 3).map((h) => <li>{h[lang]}</li>)}</ul>
+          <p class="actions"><a href={href(lang, `/work/${p.id}/`)} aria-label={`${t.read}: ${p.title[lang]}`}>{t.read}</a></p>
+        </div>
+        {systems[p.id] && <figure><SystemDiagram ids={[p.id]} lang={lang} title={t.diagram(p.title[lang])} /></figure>}
+      </section>
+    ))}
+  </div>
+
+  <div class="sheet" data-cover>
+    <section id="experience">
+      <h2>{t.experience}</h2>
+      {jobs.map((job) => (
+        <article class="job">
+          <header>
+            <h3>{job.name}</h3>
+            <p>{job.role[lang]}</p>
+            <p class="meta">{period(job.start, job.end, lang)}</p>
+          </header>
+          <ul>
+            {job.projects.map((p) => (
+              <li>
+                <h4>{p.caseStudy ? <a href={href(lang, `/work/${p.id}/`)}>{p.title[lang]}</a> : p.title[lang]}</h4>
+                <p class="meta">{p.client[lang]}, {period(p.start, p.end, lang)}</p>
+                <p>{p.summary[lang]}</p>
+              </li>
+            ))}
+          </ul>
+        </article>
+      ))}
+    </section>
+
+    <section id="skills">
+      <h2>{t.skills}</h2>
+      <dl>
+        {profile.skills.map((s) => (<div><dt>{s.group[lang]}</dt><dd>{s.items.join(', ')}</dd></div>))}
+        <div><dt>{t.languages}</dt><dd>{profile.languages.map((l) => `${l.name[lang]} (${l.level[lang]})`).join(', ')}</dd></div>
+        {profile.education.map((e) => (<div><dt>{t.education}</dt><dd>{e.school[lang]}, {e.major[lang]}, {period(e.start, e.end, lang)}</dd></div>))}
+      </dl>
+    </section>
+  </div>
+
+  <section class="stage contact" id="contact" data-stop="contact">
+    <div class="text">
+      <h2>{t.contact}</h2>
+      <p class="lead">{profile.location[lang]}</p>
+      <ul class="links">
+        <li><a href={`mailto:${profile.email}`}>{profile.email}</a></li>
+        <li><a href={profile.linkedin}>LinkedIn</a></li>
+        <li><a href={profile.github}>GitHub</a></li>
+        <li><a href={href(lang, '/cv/')}>{t.viewCv}</a></li>
+      </ul>
+    </div>
+  </section>
+  <script>import '../scene/start';</script>
+</Site>

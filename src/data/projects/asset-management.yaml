@@ -1,0 +1,17 @@
+draft: false
+caseStudy: false
+company: viettel-network
+title: { en: Asset Management System, vi: Hệ thống quản lý tài sản }
+client: { en: "Enterprise, Vietnam", vi: "Doanh nghiệp, Việt Nam" }
+start: "2018-12"
+end: "2020-07"
+teamSize: 10
+summary:
+  en: Tracks company assets and the approval of purchases, sales, transfers and repairs.
+  vi: Quản lý tài sản công ty và quy trình duyệt mua, bán, điều chuyển, sửa chữa.
+highlights:
+  - en: Designed the database and APIs, then developed, tested and deployed them.
+    vi: Thiết kế cơ sở dữ liệu và API, sau đó phát triển, kiểm thử và triển khai.
+  - en: Clarified requirements with the BA team and client, and helped the lead assign tasks. Delivered on time.
+    vi: Làm rõ yêu cầu với BA và khách hàng, hỗ trợ leader phân công công việc. Dự án bàn giao đúng hạn.
+stack: [Java, Spring Boot, Hibernate, MySQL, Jenkins, Grafana]

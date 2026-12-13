@@ -1,0 +1,70 @@
+---
+// Static isometric drawing. Needs no JavaScript: it is the case study diagram and the stand-in for the 3D scene.
+import { labelOf, route, systems, type SystemNode } from '../data/systems';
+import type { Lang } from '../lib/cv';
+
+interface Props { ids: string[]; lang: Lang; title: string; labels?: boolean; on?: string[] }
+const { ids, lang, title, labels = true, on } = Astro.props;
+/** Parts lit from the start, for the small drawings beside each item. */
+const lit = (...nodes: string[]) => !!on && nodes.every((n) => on.includes(n)) && 'on';
+
+const S = 40;
+type P = [number, number];
+const iso = (x: number, y: number, z: number): P => [(x - z) * 0.866 * S, ((x + z) * 0.5 - y) * S];
+const pts = (list: P[]) => list.map((p) => p.map((v) => v.toFixed(1)).join()).join(' ');
+
+/** Visible faces of an upright prism with a convex base. */
+function prism(base: P[], y0: number, y1: number) {
+  const cx = base.reduce((s, p) => s + p[0], 0) / base.length, cz = base.reduce((s, p) => s + p[1], 0) / base.length;
+  const sides = base.flatMap((a, i) => {
+    const b = base[(i + 1) % base.length];
+    const facing = (a[0] + b[0]) / 2 - cx + (a[1] + b[1]) / 2 - cz;
+    return facing > 0.01 ? [pts([iso(a[0], y0, a[1]), iso(b[0], y0, b[1]), iso(b[0], y1, b[1]), iso(a[0], y1, a[1])])] : [];
+  });
+  return [...sides, pts(base.map(([x, z]) => iso(x, y1, z)))];
+}
+const rect = (x: number, z: number, w: number, d: number): P[] => [[x - w / 2, z - d / 2], [x + w / 2, z - d / 2], [x + w / 2, z + d / 2], [x - w / 2, z + d / 2]];
+
+function faces({ kind, x, z }: SystemNode): string[] {
+  if (kind === 'queue') return [0, 1, 2, 3].flatMap((i) => prism(rect(x - 0.72 + i * 0.48, z, 0.36, 1.2), 0, 0.95));
+  if (kind === 'external') return prism(Array.from({ length: 6 }, (_, i): P => [x + 0.85 * Math.sin((i * Math.PI) / 3), z + 0.85 * Math.cos((i * Math.PI) / 3)]), 0, 0.8);
+  return [...prism(rect(x, z, 1.4, 1.4), 0, 1.1), ...prism(rect(x, z, 0.9, 0.9), 1.1, 1.32)];
+}
+
+const drawn = ids.map((id) => {
+  const s = systems[id];
+  const at = ids.length > 1 ? s.at : [0, 0];
+  return { id, s, shift: iso(at[0], 0, at[1]), depth: at[0] + at[1] };
+}).sort((a, b) => a.depth - b.depth);
+
+// Bounds of the platforms (11.6 x 7.4), with headroom for blocks and labels.
+const corners = drawn.flatMap(({ shift }) => rect(0, 0, 11.6, 7.4).map(([x, z]) => { const p = iso(x, 0, z); return [p[0] + shift[0], p[1] + shift[1]]; }));
+const xs = corners.map((c) => c[0]), ys = corners.map((c) => c[1]);
+const box = [Math.min(...xs) - 10, Math.min(...ys) - 60, Math.max(...xs) - Math.min(...xs) + 20, Math.max(...ys) - Math.min(...ys) + 90];
+const rx = 0.72 * 1.2247 * S, ry = 0.72 * 0.7071 * S;
+---
+<svg class:list={['diagram', on && 'focused']} viewBox={box.map(Math.round).join(' ')} role={title ? 'img' : undefined} aria-label={title || undefined} aria-hidden={title ? undefined : 'true'}>
+  {drawn.map(({ s, shift }) => (
+    <g transform={`translate(${shift[0].toFixed(1)} ${shift[1].toFixed(1)})`}>
+      <g class="ground">{prism(rect(0, 0, 11.6, 7.4), -0.4, 0).map((p) => <polygon points={p} />)}</g>
+      {s.edges.map((e) => <polyline class:list={['wire', lit(...e)]} data-edge={e.join(' ')} points={pts(route(s, e).map(([x, z]) => iso(x, 0, z)))} />)}
+      {[...s.nodes].sort((a, b) => a.x + a.z - b.x - b.z).map((node) => {
+        const [cx, cy] = iso(node.x, 0, node.z);
+        return (
+          <g class:list={['node', node.kind, lit(node.id)]} data-node={node.id}>
+            {node.kind === 'db'
+              ? [0, 1, 2].map((i) => {
+                  const top = cy - (i * 0.5 + 0.44) * S, bottom = cy - i * 0.5 * S;
+                  return (<><path d={`M${cx - rx} ${top}V${bottom}A${rx} ${ry} 0 0 0 ${cx + rx} ${bottom}V${top}`} /><ellipse cx={cx} cy={top} rx={rx} ry={ry} /></>);
+                })
+              : faces(node).map((p) => <polygon points={p} />)}
+          </g>
+        );
+      })}
+      {labels && s.nodes.map((node) => {
+        const [x, y] = iso(node.x, node.kind === 'db' ? 2.15 : node.kind === 'service' ? 2 : 1.65, node.z);
+        return <text data-node={node.id} x={x.toFixed(1)} y={y.toFixed(1)}>{labelOf(node, lang)}</text>;
+      })}
+    </g>
+  ))}
+</svg>
