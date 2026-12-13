@@ -21,6 +21,7 @@ const bare = (url: string) => url.replace(/^https?:\/\/(www\.)?|\/$/g, '');
   </head>
   <body>
     <nav class="bar" data-screen-only>
+      <a class="back" href={lang === 'en' ? '/' : '/vi/'}>{t.back}</a>
       <a class="primary" href={`${file}.pdf`} download>{t.pdf}</a>
       <a href={`${file}.html`} download>{t.html}</a>
       <a href={lang === 'en' ? '/vi/cv/' : '/cv/'} hreflang={lang === 'en' ? 'vi' : 'en'}>{t.other}</a>

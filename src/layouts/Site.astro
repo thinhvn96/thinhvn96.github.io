@@ -4,7 +4,7 @@ import '@fontsource/barlow-condensed/latin-600.css';
 import '@fontsource/barlow-condensed/vietnamese-600.css';
 import '../styles/site.css';
 import type { Lang } from '../lib/cv';
-import { cvFile, href, site } from '../lib/site';
+import { href, site } from '../lib/site';
 
 interface Props { lang: Lang; title: string; description: string; path: string; name: string }
 const { lang, title, description, path, name } = Astro.props;
@@ -53,7 +53,7 @@ const url = (l: Lang) => new URL(href(l, path), Astro.site).href;
       <button type="button" id="theme" aria-label={t.theme} title={t.theme}>
         <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2" /><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor" /></svg>
       </button>
-      <a class="button" href={cvFile(lang)} download={import.meta.env.DEV ? undefined : true}>{t.cv}</a>
+      <a class="button" href={href(lang, '/cv/')}>{t.cv}</a>
     </header>
     <main id="main"><slot /></main>
     <script>

@@ -6,12 +6,12 @@ export const ui = {
   en: {
     summary: 'Summary', experience: 'Experience', skills: 'Skills', education: 'Education',
     languages: 'Languages', present: 'Present', team: (n: number) => `Team of ${n}.`, tech: 'Tech',
-    pdf: 'Download PDF', html: 'Download HTML', other: 'Tiếng Việt',
+    pdf: 'Download PDF', html: 'Download HTML', back: 'Back to portfolio', other: 'Tiếng Việt',
   },
   vi: {
     summary: 'Tóm tắt', experience: 'Kinh nghiệm làm việc', skills: 'Kỹ năng', education: 'Học vấn',
     languages: 'Ngoại ngữ', present: 'Hiện tại', team: (n: number) => `Đội ${n} người.`, tech: 'Công nghệ',
-    pdf: 'Tải PDF', html: 'Tải HTML', other: 'English',
+    pdf: 'Tải PDF', html: 'Tải HTML', back: 'Về portfolio', other: 'English',
   },
 } as const;
 

@@ -34,6 +34,7 @@ dt { font-weight: 600; }
 .bar a { color: #fff; padding: 6px 14px; border: 1px solid #fff5; border-radius: 4px; }
 .bar a:hover { background: #fff2; }
 .bar a:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.bar .back { border-color: transparent; text-decoration: underline; text-underline-offset: 3px; }
 .bar .primary { background: #fff; color: #1a1d21; }
 .bar .primary:hover { background: #dfe5ec; }
 

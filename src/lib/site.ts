@@ -2,7 +2,7 @@ import type { Lang } from './cv';
 
 export const site = {
   en: {
-    work: 'Work', experience: 'Experience', skills: 'Skills', contact: 'Contact', cv: 'Download CV', viewCv: 'View CV online',
+    work: 'Work', experience: 'Experience', skills: 'Skills', contact: 'Contact', cv: 'View CV',
     see: 'See the work', email: 'Email me', read: 'Read the case study',
     theme: 'Switch between light and dark', other: 'Tiếng Việt', skip: 'Skip to content', home: 'All work', next: 'Next case study',
     built: 'What I worked on', role: 'Role', client: 'Client', time: 'Period', teamLabel: 'Team', people: (n: number) => `${n} people`,
@@ -12,7 +12,7 @@ export const site = {
     missing: 'This page does not exist', back: 'Go to the home page',
   },
   vi: {
-    work: 'Dự án', experience: 'Kinh nghiệm', skills: 'Kỹ năng', contact: 'Liên hệ', cv: 'Tải CV', viewCv: 'Xem CV trên web',
+    work: 'Dự án', experience: 'Kinh nghiệm', skills: 'Kỹ năng', contact: 'Liên hệ', cv: 'Xem CV',
     see: 'Xem dự án', email: 'Gửi email', read: 'Xem chi tiết dự án',
     theme: 'Chuyển giao diện sáng và tối', other: 'English', skip: 'Đến nội dung chính', home: 'Tất cả dự án', next: 'Dự án tiếp theo',
     built: 'Phần tôi thực hiện', role: 'Vai trò', client: 'Khách hàng', time: 'Thời gian', teamLabel: 'Đội ngũ', people: (n: number) => `${n} người`,
@@ -25,6 +25,3 @@ export const site = {
 
 /** Adds the /vi prefix. `path` starts with "/". */
 export const href = (lang: Lang, path: string) => (lang === 'vi' ? `/vi${path}` : path);
-export const cvFile = (lang: Lang) =>
-  // The PDF only exists after a build.
-  import.meta.env.DEV ? href(lang, '/cv/') : `/downloads/Vu-Ngoc-Thinh-CV-${lang}.pdf`;
