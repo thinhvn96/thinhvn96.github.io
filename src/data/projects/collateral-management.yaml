@@ -16,24 +16,18 @@ highlights:
     why:
       en: "Splitting the data into chunks keeps memory use bounded and lets parts run side by side. If one chunk fails, the job can resume without starting over."
       vi: "Chia dữ liệu thành chunk giúp giới hạn bộ nhớ và cho phép chạy song song. Khi một chunk lỗi, job có thể chạy tiếp mà không phải làm lại từ đầu."
-  - en: Wrote the complex reporting queries in MyBatis, where direct control over the SQL mattered.
-    vi: Viết các query báo cáo phức tạp bằng MyBatis để kiểm soát trực tiếp câu SQL.
-    nodes: [db, report]
-    why:
-      en: "Reports join and aggregate many tables. Writing the SQL directly makes the query plan easier to predict and tune than generated SQL."
-      vi: "Báo cáo phải join và tổng hợp nhiều bảng. Viết SQL trực tiếp giúp dễ dự đoán và tối ưu query plan hơn SQL tự sinh."
-  - en: Built React risk-assessment forms and data tables, with Redux and Context API managing multi-step financial workflows.
-    vi: Xây dựng form đánh giá rủi ro và bảng dữ liệu bằng React, quản lý luồng nghiệp vụ nhiều bước với Redux và Context API.
-  - en: Took part in deploying the product to the on-premise environment.
-    vi: Tham gia triển khai sản phẩm lên môi trường on-premise.
-  - en: Supported the team lead in planning and assigning work, and helped the BA team turn requirements into solutions.
-    vi: Hỗ trợ leader lập kế hoạch và phân công công việc, cùng đội BA phân tích yêu cầu và đề xuất giải pháp.
   - en: "Used a database lock so a scheduled job runs only once when several instances are deployed."
     vi: "Dùng khoá trong database để job định kỳ chỉ chạy một lần khi triển khai nhiều instance."
     nodes: [job, db]
     why:
       en: "Every instance has the same schedule and would start the same job. The first one takes the lock and the others skip that run."
       vi: "Instance nào cũng có cùng lịch chạy nên sẽ cùng khởi động một job. Instance đầu tiên giữ khoá, các instance còn lại bỏ qua lượt đó."
+  - en: Wrote the complex reporting queries in MyBatis, where direct control over the SQL mattered.
+    vi: Viết các query báo cáo phức tạp bằng MyBatis để kiểm soát trực tiếp câu SQL.
+    nodes: [db, report]
+    why:
+      en: "Reports join and aggregate many tables. Writing the SQL directly makes the query plan easier to predict and tune than generated SQL."
+      vi: "Báo cáo phải join và tổng hợp nhiều bảng. Viết SQL trực tiếp giúp dễ dự đoán và tối ưu query plan hơn SQL tự sinh."
   - en: "Streamed large result sets into report files instead of loading them into memory."
     vi: "Ghi báo cáo lớn theo kiểu streaming thay vì tải toàn bộ dữ liệu vào bộ nhớ."
     cv: false
@@ -55,4 +49,10 @@ highlights:
     why:
       en: "Inserting row by row pays for a network round trip every time. Sending rows in batches removes most of that waiting."
       vi: "Insert từng dòng phải tốn một lượt gọi mạng cho mỗi dòng. Gửi theo lô giúp bỏ phần lớn thời gian chờ đó."
-stack: [Java, Spring Boot, MyBatis, React, PostgreSQL, RabbitMQ, Elasticsearch, Grafana]
+  - en: Built React risk-assessment forms and data tables, with Redux and Context API managing multi-step financial workflows.
+    vi: Xây dựng form đánh giá rủi ro và bảng dữ liệu bằng React, quản lý luồng nghiệp vụ nhiều bước với Redux và Context API.
+  - en: Supported the team lead in planning and assigning work, and helped the BA team turn requirements into solutions.
+    vi: Hỗ trợ leader lập kế hoạch và phân công công việc, cùng đội BA phân tích yêu cầu và đề xuất giải pháp.
+  - en: Packaged services with Docker and took part in deploying the product on-premise.
+    vi: Đóng gói service bằng Docker và tham gia triển khai sản phẩm lên môi trường on-premise.
+stack: [Java, Spring Boot, MyBatis, React, PostgreSQL, RabbitMQ, Docker, Elasticsearch, Grafana]

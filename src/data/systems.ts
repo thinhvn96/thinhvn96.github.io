@@ -21,8 +21,9 @@ export const systems: Record<string, System> = {
       n('bank', 'external', 4.2, 1.9, { en: 'Bank', vi: 'Ngân hàng' }),
       n('recon', 'service', 1.4, 1.9, { en: 'Reconciliation', vi: 'Đối soát' }),
       n('db', 'db', -1.4, 1.9, 'PostgreSQL'),
+      n('cache', 'db', -4.2, 1.9, 'Redis'),
     ],
-    edges: [['merchant', 'api'], ['api', 'queue'], ['queue', 'worker'], ['worker', 'bank'], ['bank', 'recon'], ['recon', 'db'], ['api', 'db']],
+    edges: [['merchant', 'api'], ['api', 'cache'], ['api', 'queue'], ['queue', 'worker'], ['worker', 'bank'], ['bank', 'recon'], ['recon', 'db'], ['api', 'db']],
   },
   'collateral-management': {
     at: [5, -9],

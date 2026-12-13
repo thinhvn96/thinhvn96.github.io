@@ -18,19 +18,20 @@ main:
 
   summary:
     en: >-
-      Java backend developer with 8 years of experience, most recently on payment, lending and
-      collateral systems for clients in Singapore and Malaysia. Works across the full delivery cycle:
-      requirements with business analysts and partners, API and database design, implementation,
-      release and production support. Also builds the React screens that sit on top of those APIs.
+      Java backend developer with 8 years of experience, most recently on payment, lending and collateral
+      systems for clients in Singapore and Malaysia. Focused on keeping money-related data correct when
+      things fail: idempotent APIs, safe retries, reconciliation and consistent messaging. Takes features
+      from requirements and API design to production support, and has mentored junior developers and
+      helped team leads plan the work.
     vi: >-
       Java backend developer với 8 năm kinh nghiệm, những năm gần đây tập trung vào hệ thống thanh toán,
-      cho vay và tài sản đảm bảo cho khách hàng tại Singapore và Malaysia. Tham gia trọn vòng phát triển:
-      làm rõ yêu cầu với BA và đối tác, thiết kế API và cơ sở dữ liệu, lập trình, triển khai và hỗ trợ
-      production. Đồng thời xây dựng giao diện React sử dụng các API đó.
+      cho vay và tài sản đảm bảo cho khách hàng tại Singapore và Malaysia. Chú trọng giữ dữ liệu tài chính
+      chính xác khi có sự cố: API idempotent, retry an toàn, đối soát và message nhất quán. Tham gia từ làm
+      rõ yêu cầu, thiết kế API đến hỗ trợ production, đồng thời hướng dẫn junior và hỗ trợ leader lập kế hoạch.
 
   skills:
     - group: { en: Languages, vi: Ngôn ngữ }
-      items: [Java, SQL, JavaScript]
+      items: ["Java (8, 21)", SQL, JavaScript]
     - group: { en: Backend, vi: Backend }
       items: [Spring Boot, Hibernate, MyBatis, REST APIs]
     - group: { en: Data, vi: Dữ liệu }
@@ -38,11 +39,13 @@ main:
     - group: { en: Messaging, vi: Messaging }
       items: [RabbitMQ, Kafka]
     - group: { en: Cloud & delivery, vi: Cloud & triển khai }
-      items: [Docker, Kubernetes, AWS, Jenkins, CI/CD, Git]
+      items: [Docker, Kubernetes, "AWS (S3, RDS)", Jenkins, CI/CD, Git]
     - group: { en: Observability, vi: Giám sát }
       items: [Grafana, Kibana, Filebeat]
     - group: { en: Frontend, vi: Frontend }
       items: [React, Redux]
+    - group: { en: Practices, vi: Phương pháp }
+      items: [Unit testing, Integration testing, SOLID, Scrum]
 
   education:
     - school:

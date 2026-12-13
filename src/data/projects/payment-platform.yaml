@@ -10,36 +10,36 @@ summary:
   en: Payment gateway that sits between merchants and banks and carries payments between them.
   vi: Cổng thanh toán trung gian, xử lý thanh toán giữa các tổ chức và ngân hàng.
 highlights:
-  - en: Made payment APIs idempotent with idempotency keys and unique constraints, so a partner retrying a request does not create a second transaction.
-    vi: Thiết kế API thanh toán idempotent bằng idempotency key và ràng buộc unique, để đối tác gửi lại request không tạo ra giao dịch trùng.
-    nodes: [merchant, api, db]
+  - en: Made payment APIs idempotent with idempotency keys in Redis and a unique constraint in PostgreSQL, so a partner retrying a request does not create a second transaction.
+    vi: Thiết kế API thanh toán idempotent bằng idempotency key lưu trong Redis và ràng buộc unique trong PostgreSQL, để đối tác gửi lại request không tạo ra giao dịch trùng.
+    nodes: [merchant, api, cache, db]
     why:
-      en: "A partner that gets no answer will send the same request again. The key identifies the payment, and the unique constraint lets the database refuse the second copy even when two requests arrive at once."
-      vi: "Đối tác không nhận được phản hồi sẽ gửi lại đúng request đó. Key giúp nhận ra giao dịch, còn ràng buộc unique để database từ chối bản thứ hai, kể cả khi hai request đến cùng lúc."
+      en: "A partner that gets no answer will send the same request again. Redis recognises a known key quickly, and the unique constraint is the final guard: the database refuses the second copy even when two requests arrive at once."
+      vi: "Đối tác không nhận được phản hồi sẽ gửi lại đúng request đó. Redis nhận ra key đã có rất nhanh, còn ràng buộc unique là lớp bảo vệ cuối: database từ chối bản thứ hai, kể cả khi hai request đến cùng lúc."
+  - en: "Used a transactional outbox so that a saved payment and its RabbitMQ message cannot drift apart."
+    vi: "Áp dụng transactional outbox để giao dịch đã lưu và message gửi RabbitMQ luôn khớp nhau."
+    nodes: [api, db, queue]
+    why:
+      en: "Saving to the database and publishing a message are two separate actions, and the service can crash between them. Writing the message in the same database transaction means it is either saved with the payment or not at all."
+      vi: "Lưu database và gửi message là hai thao tác riêng, service có thể chết ở giữa. Ghi message trong cùng transaction với giao dịch giúp cả hai cùng được lưu hoặc cùng không."
   - en: Handled bank timeouts and late responses with an explicit pending state, retries and status inquiries.
     vi: Xử lý trường hợp ngân hàng timeout hoặc phản hồi chậm bằng trạng thái pending, retry và truy vấn lại trạng thái giao dịch.
     nodes: [worker, bank]
     why:
       en: "A timeout does not mean the payment failed: the bank may have processed it. Treating the result as unknown until the bank confirms it avoids both lost and repeated payments."
       vi: "Timeout không có nghĩa là giao dịch thất bại, vì ngân hàng có thể đã xử lý xong. Coi kết quả là chưa xác định cho tới khi ngân hàng xác nhận giúp tránh cả mất lẫn lặp giao dịch."
+  - en: "Isolated each bank connection with its own timeout and circuit breaker."
+    vi: "Cô lập kết nối tới từng ngân hàng bằng timeout và circuit breaker riêng."
+    nodes: [worker, bank]
+    why:
+      en: "When one bank slows down, waiting calls can use up the threads that payments to other banks need. The breaker stops calling the slow bank for a while and leaves the rest unaffected."
+      vi: "Khi một ngân hàng chậm, các lời gọi đang chờ có thể chiếm hết thread của giao dịch tới ngân hàng khác. Circuit breaker tạm ngừng gọi ngân hàng đó để phần còn lại không bị ảnh hưởng."
   - en: Processed partner callbacks asynchronously, verifying each signature before queueing the work in RabbitMQ.
     vi: Xử lý callback từ đối tác theo cơ chế bất đồng bộ, kiểm tra chữ ký trước khi đưa vào hàng đợi RabbitMQ.
     nodes: [api, queue, worker]
     why:
       en: "Callbacks come in from outside, so each one has to prove who sent it. Queueing the work lets the API answer quickly and absorbs bursts."
       vi: "Callback đến từ bên ngoài nên phải chứng minh được ai gửi. Đưa việc vào hàng đợi giúp API trả lời nhanh và chịu được lúc lưu lượng tăng đột ngột."
-  - en: Implemented transaction reconciliation with banks and partners.
-    vi: Xây dựng chức năng đối soát giao dịch với ngân hàng và đối tác.
-    nodes: [bank, recon, db]
-    why:
-      en: "Two systems that record the same payment can disagree. Comparing both sides finds the differences so they can be corrected."
-      vi: "Hai hệ thống cùng ghi nhận một giao dịch vẫn có thể lệch nhau. So khớp hai phía giúp tìm ra chênh lệch để xử lý."
-  - en: Built merchant dashboards in React on top of Spring Boot REST APIs.
-    vi: Xây dựng dashboard cho merchant bằng React, kết nối với REST API trên Spring Boot.
-    nodes: [merchant, api]
-  - en: Configured and upgraded Grafana and ELK dashboards, and used them to trace and fix production issues with the QA and product teams.
-    vi: Cấu hình và nâng cấp dashboard Grafana, ELK, dùng để truy vết và xử lý lỗi production cùng đội QA và product.
-    nodes: [api, worker, recon]
   - en: "Guarded payment status changes with conditional updates, so a callback and a status inquiry arriving together cannot overwrite a final result."
     vi: "Bảo vệ việc chuyển trạng thái giao dịch bằng câu update có điều kiện, để callback và kết quả truy vấn đến cùng lúc không ghi đè trạng thái cuối."
     cv: false
@@ -47,12 +47,6 @@ highlights:
     why:
       en: "Both paths can carry an answer for the same payment, in any order. The update only applies when the payment is still in the expected state, so the late one changes nothing."
       vi: "Cả hai đường đều có thể mang kết quả của cùng một giao dịch, theo thứ tự bất kỳ. Câu update chỉ có hiệu lực khi giao dịch còn ở trạng thái mong đợi, nên kết quả đến sau không làm thay đổi gì."
-  - en: "Used a transactional outbox so that a saved payment and its RabbitMQ message cannot drift apart."
-    vi: "Áp dụng transactional outbox để giao dịch đã lưu và message gửi RabbitMQ luôn khớp nhau."
-    nodes: [api, db, queue]
-    why:
-      en: "Saving to the database and publishing a message are two separate actions, and the service can crash between them. Writing the message in the same database transaction means it is either saved with the payment or not at all."
-      vi: "Lưu database và gửi message là hai thao tác riêng, service có thể chết ở giữa. Ghi message trong cùng transaction với giao dịch giúp cả hai cùng được lưu hoặc cùng không."
   - en: "Set up delayed retries and a dead-letter queue for messages that keep failing."
     vi: "Thiết lập retry có độ trễ và dead-letter queue cho các message lỗi nhiều lần."
     cv: false
@@ -60,12 +54,14 @@ highlights:
     why:
       en: "One bad message that is retried forever can hold up everything behind it. After a few attempts it moves aside, where someone can inspect it and send it again."
       vi: "Một message lỗi được thử lại mãi có thể làm nghẽn các message phía sau. Sau vài lần thử, nó được chuyển sang hàng đợi riêng để kiểm tra và gửi lại."
-  - en: "Isolated each bank connection with its own timeout and circuit breaker."
-    vi: "Cô lập kết nối tới từng ngân hàng bằng timeout và circuit breaker riêng."
-    nodes: [worker, bank]
+  - en: Implemented transaction reconciliation with banks and partners.
+    vi: Xây dựng chức năng đối soát giao dịch với ngân hàng và đối tác.
+    nodes: [bank, recon, db]
     why:
-      en: "When one bank slows down, waiting calls can use up the threads that payments to other banks need. The breaker stops calling the slow bank for a while and leaves the rest unaffected."
-      vi: "Khi một ngân hàng chậm, các lời gọi đang chờ có thể chiếm hết thread của giao dịch tới ngân hàng khác. Circuit breaker tạm ngừng gọi ngân hàng đó để phần còn lại không bị ảnh hưởng."
+      en: "Two systems that record the same payment can disagree. Comparing both sides finds the differences so they can be corrected."
+      vi: "Hai hệ thống cùng ghi nhận một giao dịch vẫn có thể lệch nhau. So khớp hai phía giúp tìm ra chênh lệch để xử lý."
+  - en: Wrote unit tests, and ran integration tests with the connected partners before each production release.
+    vi: Viết unit test và chạy integration test với các đối tác kết nối trước mỗi lần lên production.
   - en: "Carried one trace ID through the API, the queue and the workers so a payment can be followed in Kibana."
     vi: "Truyền một trace ID xuyên suốt API, hàng đợi và worker để lần theo một giao dịch trên Kibana."
     cv: false
@@ -73,4 +69,13 @@ highlights:
     why:
       en: "The logs of one payment are spread over several services. A shared ID turns a search across all of them into a single query."
       vi: "Log của một giao dịch nằm rải rác ở nhiều service. Có chung một ID thì chỉ cần một câu tìm kiếm là thấy toàn bộ."
-stack: [Java, Spring Boot, Hibernate, React, PostgreSQL, RabbitMQ, Elasticsearch, Grafana]
+  - en: Packaged services with Docker and ran them on Kubernetes.
+    vi: Đóng gói service bằng Docker và chạy trên Kubernetes.
+    nodes: [api, worker, recon]
+  - en: Configured and upgraded Grafana and ELK dashboards, and used them to trace and fix production issues with the QA and product teams.
+    vi: Cấu hình và nâng cấp dashboard Grafana, ELK, dùng để truy vết và xử lý lỗi production cùng đội QA và product.
+    nodes: [api, worker, recon]
+  - en: Built merchant dashboards in React on top of Spring Boot REST APIs.
+    vi: Xây dựng dashboard cho merchant bằng React, kết nối với REST API trên Spring Boot.
+    nodes: [merchant, api]
+stack: [Java, Spring Boot, Hibernate, React, PostgreSQL, Redis, RabbitMQ, Docker, Kubernetes, Elasticsearch, Grafana]

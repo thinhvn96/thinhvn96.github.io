@@ -18,9 +18,10 @@ export const scenarios: Record<string, Scenario[]> = {
       title: { en: 'A partner sends the same payment twice', vi: 'Đối tác gửi trùng một giao dịch' },
       steps: [
         { moves: [['merchant', 'api']], text: { en: 'A partner sends a payment with an idempotency key.', vi: 'Đối tác gửi giao dịch kèm idempotency key.' } },
-        { moves: [['api', 'db']], text: { en: 'The API stores the payment together with its key.', vi: 'API lưu giao dịch cùng với key.' } },
+        { moves: [['api', 'cache']], text: { en: 'The key is new, so the API records it in Redis.', vi: 'Key này là mới, API ghi lại trong Redis.' } },
+        { moves: [['api', 'db']], text: { en: 'The payment is stored under the same key, protected by a unique constraint.', vi: 'Giao dịch được lưu cùng key đó, có ràng buộc unique bảo vệ.' } },
         { at: ['merchant'], tone: 'warn', text: { en: 'The answer gets lost, so the partner tries again.', vi: 'Phản hồi bị thất lạc, đối tác gửi lại.' } },
-        { moves: [['merchant', 'api'], ['api', 'db']], tone: 'warn', text: { en: 'Same key, second request. The unique constraint refuses another row.', vi: 'Request thứ hai có cùng key. Ràng buộc unique từ chối tạo thêm bản ghi.' } },
+        { moves: [['merchant', 'api'], ['api', 'cache']], tone: 'warn', text: { en: 'Redis already knows the key. Even without it, the database would refuse a second row.', vi: 'Redis đã có key này. Kể cả khi Redis không có, database cũng từ chối bản ghi thứ hai.' } },
         { moves: [['api', 'merchant']], tone: 'ok', text: { en: 'The partner gets the result of the first payment. Nothing is charged twice.', vi: 'Đối tác nhận kết quả của giao dịch đầu tiên. Không có khoản nào bị trừ hai lần.' } },
       ],
     },

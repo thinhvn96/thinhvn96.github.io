@@ -32,6 +32,7 @@ const bare = (url: string) => url.replace(/^https?:\/\/(www\.)?|\/$/g, '');
         <ul class="contact">
           <li>{profile.location[lang]}</li>
           <li><a href={`mailto:${profile.email}`}>{profile.email}</a></li>
+          <li><a href={profile.website}>{bare(profile.website)}</a></li>
           <li><a href={profile.linkedin}>{bare(profile.linkedin)}</a></li>
           <li><a href={profile.github}>{bare(profile.github)}</a></li>
         </ul>

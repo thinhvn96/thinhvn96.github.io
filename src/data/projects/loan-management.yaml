@@ -16,23 +16,6 @@ highlights:
     why:
       en: "A loan passes through several people before money moves. Explicit states make it clear which step comes next and which moves are not allowed."
       vi: "Một khoản vay đi qua nhiều người trước khi giải ngân. Trạng thái tường minh cho biết bước tiếp theo là gì và bước chuyển nào không được phép."
-  - en: Decoupled modules such as disbursement and notifications with RabbitMQ.
-    vi: Tách các module như giải ngân và thông báo bằng RabbitMQ.
-    nodes: [approve, queue, pay, notify]
-    why:
-      en: "Approval should not wait for a notification to be sent. With a queue in between, a slow or failing module does not block the others."
-      vi: "Việc duyệt không nên phải chờ gửi xong thông báo. Có hàng đợi ở giữa, một module chậm hoặc lỗi sẽ không chặn các module khác."
-  - en: Tuned slow PostgreSQL queries through indexing, EXPLAIN analysis and removing Hibernate N+1 access.
-    vi: Tối ưu các query PostgreSQL chậm bằng index, phân tích EXPLAIN và loại bỏ lỗi N+1 của Hibernate.
-    nodes: [review, db]
-    why:
-      en: "EXPLAIN shows where a query really spends its time. N+1 access is different: every query is fast, but there are far too many of them."
-      vi: "EXPLAIN cho thấy query thật sự tốn thời gian ở đâu. N+1 thì khác: từng query đều nhanh, nhưng số lượng quá nhiều."
-  - en: Monitored system performance and resolved incidents, with logs centralised in Elasticsearch and Kibana.
-    vi: Theo dõi hiệu năng hệ thống và xử lý sự cố, với log tập trung trên Elasticsearch và Kibana.
-    nodes: [apply, review, approve, pay, notify]
-  - en: Mentored junior developers on coding practices and team workflow.
-    vi: Hướng dẫn junior developer về cách viết code và quy trình làm việc.
   - en: "Used optimistic locking so two officers cannot decide on the same version of a loan."
     vi: "Dùng optimistic locking để hai nhân viên không thể cùng xử lý một phiên bản của khoản vay."
     nodes: [review, approve, db]
@@ -45,6 +28,18 @@ highlights:
     why:
       en: "RabbitMQ delivers again when an acknowledgement is lost. The consumer records which loans it has handled and skips a repeat."
       vi: "RabbitMQ sẽ gửi lại message khi không nhận được xác nhận. Consumer ghi nhận khoản vay đã xử lý và bỏ qua nếu gặp lại."
+  - en: Decoupled modules such as disbursement and notifications with RabbitMQ.
+    vi: Tách các module như giải ngân và thông báo bằng RabbitMQ.
+    nodes: [approve, queue, pay, notify]
+    why:
+      en: "Approval should not wait for a notification to be sent. With a queue in between, a slow or failing module does not block the others."
+      vi: "Việc duyệt không nên phải chờ gửi xong thông báo. Có hàng đợi ở giữa, một module chậm hoặc lỗi sẽ không chặn các module khác."
+  - en: Tuned slow PostgreSQL queries through indexing, EXPLAIN analysis and removing Hibernate N+1 access.
+    vi: Tối ưu các query PostgreSQL chậm bằng index, phân tích EXPLAIN và loại bỏ lỗi N+1 của Hibernate.
+    nodes: [review, db]
+    why:
+      en: "EXPLAIN shows where a query really spends its time. N+1 access is different: every query is fast, but there are far too many of them."
+      vi: "EXPLAIN cho thấy query thật sự tốn thời gian ở đâu. N+1 thì khác: từng query đều nhanh, nhưng số lượng quá nhiều."
   - en: "Kept an audit trail of who changed a loan, when, and from which state to which."
     vi: "Lưu lịch sử thay đổi của khoản vay: ai thay đổi, lúc nào, từ trạng thái nào sang trạng thái nào."
     cv: false
@@ -59,4 +54,12 @@ highlights:
     why:
       en: "With OFFSET the database reads and discards every earlier row, so later pages get slower. Keyset paging continues from the last row seen, using the index."
       vi: "Với OFFSET, database phải đọc rồi bỏ mọi dòng phía trước nên càng về sau càng chậm. Keyset đi tiếp từ dòng cuối đã xem bằng index."
-stack: [Java, Spring Boot, Hibernate, React, PostgreSQL, MongoDB, RabbitMQ, Elasticsearch, Grafana]
+  - en: Packaged services with Docker and ran them on Kubernetes.
+    vi: Đóng gói service bằng Docker và chạy trên Kubernetes.
+    nodes: [review, approve, pay, notify]
+  - en: Monitored system performance and resolved incidents, with logs centralised in Elasticsearch and Kibana.
+    vi: Theo dõi hiệu năng hệ thống và xử lý sự cố, với log tập trung trên Elasticsearch và Kibana.
+    nodes: [apply, review, approve, pay, notify]
+  - en: Mentored junior developers on coding practices and team workflow.
+    vi: Hướng dẫn junior developer về cách viết code và quy trình làm việc.
+stack: [Java, Spring Boot, Hibernate, React, PostgreSQL, MongoDB, RabbitMQ, Docker, Kubernetes, Elasticsearch, Grafana]
